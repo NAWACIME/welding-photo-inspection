@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — WELDING PHOTO INSPECTION</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-layout">
+    <!-- Sidebar Navigasi -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon"><img src="assets/images/logo.png" alt="Logo Welding Photo Inspection" /></div>
+          <div>
+            <div class="brand-title">WELDING PHOTO INSPECTION</div>
+            <div class="brand-subtitle">Welding Quality Control</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigasi Utama">
+        <div class="nav-section-label">Menu Sistem</div>
+        <ul class="nav-list">
+          <li>
+            <a href="index.html" class="nav-link active">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg>
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="deteksi.html" class="nav-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              Photo Inspection
+            </a>
+          </li>
+          <li>
+            <a href="kategori.html" class="nav-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 6h16M4 12h16M4 18h10" />
+              </svg>
+              Defect Categories
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Area Konten Utama -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title">Dashboard</h1>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- Hero Panel -->
+        <section class="hero-panel">
+          <div>
+            <h2 class="hero-title" style="margin-bottom: 16px;">WELDING PHOTO INSPECTION</h2>
+            <div class="btn-group">
+              <a href="deteksi.html" class="btn btn-primary">Mulai Photo Inspection</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Penjelasan Peran Dua Model CNN (2 Kolom) -->
+        <section class="grid grid-2 section-spacer">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">YOLOv8n (Object Detection)</h3>
+                <p class="card-subtitle">Lokalisasi Area Sambungan Pengelasan</p>
+              </div>
+              <span class="pill">3 Kelas</span>
+            </div>
+            <p
+              style="font-size: 0.9rem; font-weight: 400; color: var(--text-secondary); line-height: 1.7; text-align: justify;">
+              Model YOLOv8n berbasis CNN berperan sebagai object detection untuk melokalisasi area sambungan las
+              menggunakan bounding box. Model ini mendeteksi area pengelasan ke dalam tiga kelas umum (Good Weld,
+              Bad Weld, dan Defect) menggunakan dataset WDOD v2 yang memiliki anotasi koordinat kotak.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">MobileNetV2 (Image Classification)</h3>
+                <p class="card-subtitle">Klasifikasi Jenis Cacat Pengelasan</p>
+              </div>
+              <span class="pill">6 Kelas</span>
+            </div>
+            <p
+              style="font-size: 0.9rem; font-weight: 400; color: var(--text-secondary); line-height: 1.7; text-align: justify;">
+              Model MobileNetV2 berbasis CNN berperan sebagai image classifier pada badan jalur las (weld bead)
+              yang telah disegmentasi. Model ini mengklasifikasikan cacat secara spesifik ke dalam enam kategori
+              menggunakan dataset TIG Aluminium 5083 serta Grad-CAM untuk menampilkan area perhatian model.
+            </p>
+          </div>
+        </section>
+
+        <!-- Enam Kategori Klasifikasi -->
+        <section class="card section-spacer">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Enam Kategori Klasifikasi Pengelasan</h3>
+              <p class="card-subtitle">Kelas target yang dikenali oleh sistem inspeksi citra</p>
+            </div>
+            <a href="kategori.html" class="btn btn-secondary">Detail Kategori</a>
+          </div>
+          <div class="grid grid-3">
+            <div class="card-muted">
+              <span class="pill pill-dark">01</span>
+              <h4 style="margin: 10px 0 6px;">Good Weld</h4>
+              <p style="font-size: 0.86rem; color: var(--text-secondary);">Hasil pengelasan berkualitas baik dengan alur
+                rata dan penyatuan sempurna.</p>
+            </div>
+            <div class="card-muted">
+              <span class="pill pill-dark">02</span>
+              <h4 style="margin: 10px 0 6px;">Burn Through</h4>
+              <p style="font-size: 0.86rem; color: var(--text-secondary);">Cacat tembus bakar akibat panas berlebih yang
+                melubangi pelat dasar.</p>
+            </div>
+            <div class="card-muted">
+              <span class="pill pill-dark">03</span>
+              <h4 style="margin: 10px 0 6px;">Contamination</h4>
+              <p style="font-size: 0.86rem; color: var(--text-secondary);">Adanya pengotor permukaan, oksida, atau
+                inklusi asing pada zona las.</p>
+            </div>
+            <div class="card-muted">
+              <span class="pill pill-dark">04</span>
+              <h4 style="margin: 10px 0 6px;">Lack of Fusion</h4>
+              <p style="font-size: 0.86rem; color: var(--text-secondary);">Logam las gagal melebur dan menyatu sempurna
+                dengan dinding sambungan.</p>
+            </div>
+            <div class="card-muted">
+              <span class="pill pill-dark">05</span>
+              <h4 style="margin: 10px 0 6px;">Misalignment</h4>
+              <p style="font-size: 0.86rem; color: var(--text-secondary);">Ketidaksejajaran geometris antar pelat benda
+                kerja pada area sambungan.</p>
+            </div>
+            <div class="card-muted">
+              <span class="pill pill-dark">06</span>
+              <h4 style="margin: 10px 0 6px;">Lack of Penetration</h4>
+              <p style="font-size: 0.86rem; color: var(--text-secondary);">Penetrasi logam las tidak mencapai akar
+                sambungan secara memadai.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>

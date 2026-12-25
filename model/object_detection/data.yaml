@@ -1,0 +1,12 @@
+# Dataset YOLO 3 Kelas - Welding Defect Object Detection (WDOD v2)
+# Urutan kelas mengikuti label aktual dataset (0: Bad Weld, 1: Good Weld, 2: Defect)
+path: c:/Users/Naura/Downloads/welding photo inspection/welding-photo-inspection/model/object_detection/dataset
+train: images/train
+val: images/val
+test: images/test
+
+nc: 3
+names:
+  0: Bad Weld
+  1: Good Weld
+  2: Defect

@@ -1,0 +1,18 @@
+{
+  "input_size": [
+    224,
+    224
+  ],
+  "channels": 3,
+  "color_mode": "RGB",
+  "resize_method": "bilinear",
+  "normalization": "mobilenet_v2",
+  "formula": "(pixel / 127.5) - 1.0",
+  "scale": 0.00784313725490196,
+  "offset": -1.0,
+  "range": [
+    -1.0,
+    1.0
+  ],
+  "soft_mask_bg_factor": 0.22
+}

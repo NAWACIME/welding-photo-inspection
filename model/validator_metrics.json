@@ -1,0 +1,95 @@
+{
+  "model_name": "WeldingImageValidator_MobileNetV2",
+  "classes": [
+    "NON-WELDING IMAGE",
+    "WELDING IMAGE"
+  ],
+  "positive_class_index": 1,
+  "negative_class_index": 0,
+  "recommended_welding_threshold": 0.78,
+  "input_shape": [
+    224,
+    224,
+    3
+  ],
+  "preprocessing": "(pixel / 127.5) - 1.0",
+  "train_samples": 9573,
+  "val_samples": 1844,
+  "test_samples": 2491,
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1_score": 1.0,
+  "roc_auc": 1.0,
+  "confusion_matrix": [
+    [
+      1765,
+      0
+    ],
+    [
+      0,
+      726
+    ]
+  ],
+  "domain_breakdown": {
+    "CIFAR-100": {
+      "samples": 400,
+      "accuracy": 1.0
+    },
+    "Caltech101": {
+      "samples": 505,
+      "accuracy": 1.0
+    },
+    "GroceryStorePackages": {
+      "samples": 500,
+      "accuracy": 1.0
+    },
+    "Natural:airplane": {
+      "samples": 45,
+      "accuracy": 1.0
+    },
+    "Natural:car": {
+      "samples": 45,
+      "accuracy": 1.0
+    },
+    "Natural:cat": {
+      "samples": 45,
+      "accuracy": 1.0
+    },
+    "Natural:dog": {
+      "samples": 45,
+      "accuracy": 1.0
+    },
+    "Natural:flower": {
+      "samples": 45,
+      "accuracy": 1.0
+    },
+    "Natural:fruit": {
+      "samples": 45,
+      "accuracy": 1.0
+    },
+    "Natural:motorbike": {
+      "samples": 45,
+      "accuracy": 1.0
+    },
+    "Natural:person": {
+      "samples": 45,
+      "accuracy": 1.0
+    },
+    "RGB Weld": {
+      "samples": 126,
+      "accuracy": 1.0
+    },
+    "TIG Al 5083": {
+      "samples": 600,
+      "accuracy": 1.0
+    }
+  },
+  "tf_vs_tfjs_max_abs_diff": 0.0,
+  "tfjs_files": [
+    "group1-shard1of3.bin",
+    "group1-shard2of3.bin",
+    "group1-shard3of3.bin",
+    "model.json"
+  ]
+}

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Defect Categories — WELDING PHOTO INSPECTION</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon"><img src="assets/images/logo.png" alt="Logo Welding Photo Inspection" /></div>
+          <div>
+            <div class="brand-title">WELDING PHOTO INSPECTION</div>
+            <div class="brand-subtitle">Welding Quality Control</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigasi Utama">
+        <div class="nav-section-label">Menu Sistem</div>
+        <ul class="nav-list">
+          <li>
+            <a href="index.html" class="nav-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="deteksi.html" class="nav-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              Photo Inspection
+            </a>
+          </li>
+          <li>
+            <a href="kategori.html" class="nav-link active">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+              Defect Categories
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title">Defect Categories</h1>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="card" style="margin-bottom: 24px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Sampel Citra Aktual Enam Kategori (TIG Aluminium 5083)</h2>
+              <p class="card-subtitle">Visualisasi kolam las (<em>weld pool</em>) resolusi asli 800 × 974 piksel dari dataset KaggleHub</p>
+            </div>
+            <span class="pill">Dataset Aktual</span>
+          </div>
+          <img src="assets/images/class_samples.png" alt="Sampel Citra Enam Kategori Pengelasan TIG Aluminium 5083" class="chart-img" />
+        </section>
+
+        <section class="grid grid-2">
+          <!-- 1. Good Weld -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title"><span class="legend-swatch" style="background:#198754; margin-right:6px;"></span>1. Good Weld</h2>
+                <p class="card-subtitle">Kualitas Las Memenuhi Standar</p>
+              </div>
+              <span class="pill" style="background:#198754;border-color:#198754;color:#FFFFFF;">Hijau · Normal</span>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px;">
+              Hasil pengelasan TIG Aluminium 5083 yang terbentuk dengan parameter arus, kecepatan gerak, dan perlindungan gas argon yang stabil.
+            </p>
+            <div class="card-muted">
+              <strong style="font-size: 0.84rem;">Karakteristik Visual:</strong>
+              <ul style="margin: 8px 0 0 18px; font-size: 0.85rem; color: var(--text-secondary);">
+                <li>Pola riak (<em>weld ripple</em>) teratur dan lebar manik las konsisten.</li>
+                <li>Permukaan bersih mengkilap keperakan tanpa rongga atau lubang.</li>
+                <li>Tepi las menyatu halus dengan logam induk tanpa takik (<em>undercut</em>).</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 2. Burn Through -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title"><span class="legend-swatch" style="background:#DC3545; margin-right:6px;"></span>2. Burn Through</h2>
+                <p class="card-subtitle">Cacat Tembus Bakar</p>
+              </div>
+              <span class="pill" style="background:#DC3545;border-color:#DC3545;color:#FFFFFF;">Merah · Kritis</span>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px;">
+              Terjadi ketika panas masukan (<em>heat input</em>) terlalu tinggi atau kecepatan pengelasan terlalu lambat sehingga logam induk meleleh berlebih hingga berlubang.
+            </p>
+            <div class="card-muted">
+              <strong style="font-size: 0.84rem;">Karakteristik Visual:</strong>
+              <ul style="margin: 8px 0 0 18px; font-size: 0.85rem; color: var(--text-secondary);">
+                <li>Adanya lubang terbuka atau cekungan dalam pada pusat jalur las.</li>
+                <li>Bentuk kawah las runtuh tidak beraturan dengan tepi hangus gelap.</li>
+                <li>Distorsi intensitas terang-gelap tajam pada citra kolam las (<em>weld pool</em>).</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 3. Contamination -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title"><span class="legend-swatch" style="background:#FD7E14; margin-right:6px;"></span>3. Contamination</h2>
+                <p class="card-subtitle">Kontaminasi Permukaan / Inklusi</p>
+              </div>
+              <span class="pill" style="background:#FD7E14;border-color:#FD7E14;color:#FFFFFF;">Oranye · Permukaan</span>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px;">
+              Gangguan kualitas las akibat keberadaan zat pengotor seperti lapisan oksida aluminium, minyak, kelembapan, debu, atau percikan elektroda tungsten.
+            </p>
+            <div class="card-muted">
+              <strong style="font-size: 0.84rem;">Karakteristik Visual:</strong>
+              <ul style="margin: 8px 0 0 18px; font-size: 0.85rem; color: var(--text-secondary);">
+                <li>Bercak hitam, jelaga, atau noda kusam di sekitar dan di atas jalur las.</li>
+                <li>Tekstur permukaan las kasar, berbintik, atau muncul inklusi partikel asing.</li>
+                <li>Ketidakseragaman pantulan cahaya pada citra HDR.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 4. Lack of Fusion -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title"><span class="legend-swatch" style="background:#0D6EFD; margin-right:6px;"></span>4. Lack of Fusion</h2>
+                <p class="card-subtitle">Kurangnya Peleburan</p>
+              </div>
+              <span class="pill" style="background:#0D6EFD;border-color:#0D6EFD;color:#FFFFFF;">Biru · Struktural</span>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px;">
+              Kondisi ketika logam pengisi gagal melebur dan berikatan secara metalurgi dengan dinding sambungan atau lapisan las sebelumnya.
+            </p>
+            <div class="card-muted">
+              <strong style="font-size: 0.84rem;">Karakteristik Visual:</strong>
+              <ul style="margin: 8px 0 0 18px; font-size: 0.85rem; color: var(--text-secondary);">
+                <li>Tampak garis batas tegas atau celah tipis di sepanjang tepi manik las.</li>
+                <li>Manik las terlihat menumpuk di permukaan tanpa membasahi tepi pelat.</li>
+                <li>Kontinuitas tekstur antar sisi sambungan terputus.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 5. Misalignment -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title"><span class="legend-swatch" style="background:#6F42C1; margin-right:6px;"></span>5. Misalignment</h2>
+                <p class="card-subtitle">Ketidaksejajaran Sambungan</p>
+              </div>
+              <span class="pill" style="background:#6F42C1;border-color:#6F42C1;color:#FFFFFF;">Ungu · Geometri</span>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px;">
+              Kesalahan penyetelan posisi kedua benda kerja sebelum atau selama proses pengelasan sehingga terjadi pergeseran ketinggian atau sumbu sambungan.
+            </p>
+            <div class="card-muted">
+              <strong style="font-size: 0.84rem;">Karakteristik Visual:</strong>
+              <ul style="margin: 8px 0 0 18px; font-size: 0.85rem; color: var(--text-secondary);">
+                <li>Perbedaan elevasi atau bayangan undakan yang jelas antara sisi kiri dan kanan pelat.</li>
+                <li>Jalur busur las tampak miring atau bergeser dari garis tengah kampuh.</li>
+                <li>Profil manik las tidak simetris di kedua sisi sambungan.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 6. Lack of Penetration -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title"><span class="legend-swatch" style="background:#FFC107; margin-right:6px;"></span>6. Lack of Penetration</h2>
+                <p class="card-subtitle">Penetrasi Las Tidak Penuh</p>
+              </div>
+              <span class="pill" style="background:#FFC107;border-color:#FFC107;color:#212529;">Kuning · Akar Las</span>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px;">
+              Terjadi ketika logam cair tidak menembus penuh hingga akar sambungan akibat arus las terlalu rendah, celah akar terlalu sempit, atau kecepatan las terlalu tinggi.
+            </p>
+            <div class="card-muted">
+              <strong style="font-size: 0.84rem;">Karakteristik Visual:</strong>
+              <ul style="margin: 8px 0 0 18px; font-size: 0.85rem; color: var(--text-secondary);">
+                <li>Lebar kolam las tampak sempit dan dangkal dengan riak memanjang tajam.</li>
+                <li>Terkadang terlihat garis celah akar yang belum terisi penuh oleh logam las.</li>
+                <li>Profil permukaan cembung sempit dan kurang melebar ke logam induk.</li>
+              </ul>
+            </div>
+          </article>
+        </section>
+
+        <!-- Kategori Object Detection YOLOv8n (3 Kelas WDOD v2) -->
+        <section class="card section-spacer">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Tiga Kelas Deteksi Lokasi YOLOv8n (Dataset WDOD v2)</h2>
+              <p class="card-subtitle">Digunakan terpisah oleh model <em>object detection</em> untuk menggambar <em>bounding box</em> lokasi pada citra pengelasan</p>
+            </div>
+            <span class="pill pill-dark">YOLO 3 Kelas</span>
+          </div>
+          <div class="grid grid-3" style="margin-bottom: 16px;">
+            <div class="card-muted">
+              <span class="pill" style="background:#198754;border-color:#198754;color:#FFFFFF;">Good Weld</span>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 8px;">Area jalur pengelasan yang terdeteksi berada dalam kondisi sambungan baik tanpa indikasi kerusakan besar.</p>
+            </div>
+            <div class="card-muted">
+              <span class="pill" style="background:#DC3545;border-color:#DC3545;color:#FFFFFF;">Bad Weld</span>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 8px;">Area segmen las secara keseluruhan yang menampakkan ketidaksempurnaan profil atau kualitas buruk.</p>
+            </div>
+            <div class="card-muted">
+              <span class="pill" style="background:#FD7E14;border-color:#FD7E14;color:#FFFFFF;">Defect</span>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 8px;">Titik atau wilayah cacat lokal spesifik (seperti retak atau porositas) yang terdeteksi di sepanjang sambungan.</p>
+            </div>
+          </div>
+          <img src="assets/images/yolo_test_comparison.png" alt="Contoh Deteksi Bounding Box YOLOv8n 3 Kelas pada Test Split WDOD v2" class="chart-img" />
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

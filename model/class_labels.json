@@ -1,0 +1,18 @@
+{
+  "classes": [
+    "Good Weld",
+    "Burn Through",
+    "Contamination",
+    "Lack of Fusion",
+    "Misalignment",
+    "Lack of Penetration"
+  ],
+  "label_map": {
+    "0": "Good Weld",
+    "1": "Burn Through",
+    "2": "Contamination",
+    "3": "Lack of Fusion",
+    "4": "Misalignment",
+    "5": "Lack of Penetration"
+  }
+}

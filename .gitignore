@@ -1,0 +1,18 @@
+# Kredensial dan rahasia (jangan pernah di-commit ke repository)
+.env
+kaggle.json
+.kaggle/
+
+# Dataset mentah dan arsip hasil unduhan (ukuran besar)
+dataset/
+data/
+*.zip
+
+# Cache Python dan Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# File sementara sistem
+.DS_Store
+Thumbs.db

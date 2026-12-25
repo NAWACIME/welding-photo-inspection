@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Inspection — WELDING PHOTO INSPECTION</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- TensorFlow.js & ONNX Runtime Web CDN untuk inferensi CNN, Grad-CAM, dan YOLOv8 di browser -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+</head>
+
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-layout">
+    <!-- Sidebar Navigasi (4 Menu) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon"><img src="assets/images/logo.png" alt="Logo Welding Photo Inspection" /></div>
+          <div>
+            <div class="brand-title">WELDING PHOTO INSPECTION</div>
+            <div class="brand-subtitle">Welding Quality Control</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigasi Utama">
+        <div class="nav-section-label">Menu Sistem</div>
+        <ul class="nav-list">
+          <li>
+            <a href="index.html" class="nav-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg>
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="deteksi.html" class="nav-link active">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              Photo Inspection
+            </a>
+          </li>
+          <li>
+            <a href="kategori.html" class="nav-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 6h16M4 12h16M4 18h10" />
+              </svg>
+              Defect Categories
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Area Konten Utama -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title">Photo Inspection</h1>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- Peringatan Error jika model TF.js belum tersedia -->
+        <div class="alert alert-dark" id="modelErrorAlert" style="display: none; margin-bottom: 20px;">
+          <div>
+            <div class="alert-title">Model CNN Belum Tersedia</div>
+            <div id="modelErrorMessage">Model TensorFlow.js gagal dimuat.</div>
+          </div>
+        </div>
+
+        <!-- BAGIAN ATAS: KIRI (Upload & Preview) & KANAN (Klasifikasi & Probabilitas) -->
+        <div class="grid grid-2">
+          <!-- BAGIAN KIRI -->
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Unggah Gambar Pengelasan</h2>
+                <p class="card-subtitle">Format JPG, JPEG, atau PNG (maksimal 15 MB)</p>
+              </div>
+            </div>
+
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Area unggah gambar pengelasan">
+              <div class="dropzone-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+              </div>
+              <div class="dropzone-title">Seret &amp; Lepas Gambar di Sini</div>
+              <div class="dropzone-hint">atau klik untuk memilih file JPG, JPEG, atau PNG</div>
+              <input type="file" id="imageInput" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden />
+            </div>
+
+            <!-- Validasi File -->
+            <div class="alert" id="fileValidationAlert" style="display: none; margin-top: 14px;">
+              <div>
+                <div class="alert-title">Perhatian</div>
+                <div id="fileValidationMessage"></div>
+              </div>
+            </div>
+
+            <!-- Preview Gambar Asli + Info File -->
+            <div class="preview-box" id="previewBox">
+              <div class="preview-img-wrap">
+                <img id="previewImage" src="" alt="Preview Gambar Pengelasan" />
+              </div>
+              <div class="file-meta">
+                <span id="previewFileName">Nama File: -</span>
+                <span id="previewFileSize">Ukuran: -</span>
+                <span id="previewFileDim">Dimensi: -</span>
+              </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div class="loading-panel" id="loadingIndicator">
+              <div class="spinner"></div>
+              <div class="loading-progress-track">
+                <div class="loading-progress-fill" id="loadingProgressBar"></div>
+              </div>
+              <span class="loading-percent" id="loadingPercentText">0%</span>
+            </div>
+
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" id="analyzeBtn" disabled>Analyze Image</button>
+              <button type="button" class="btn btn-secondary" id="resetBtn">Reset Gambar</button>
+            </div>
+
+            <div class="card-muted" style="margin-top: 16px;">
+              <div style="font-size: 0.82rem; font-weight: 700; margin-bottom: 8px;">Sampel Uji Cepat (6 Kategori)</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                <button type="button" class="btn btn-secondary btn-sm sample-btn"
+                  data-sample="assets/images/samples/sample_0_good_weld.png">Good Weld</button>
+                <button type="button" class="btn btn-secondary btn-sm sample-btn"
+                  data-sample="assets/images/samples/sample_1_burn_through.png">Burn Through</button>
+                <button type="button" class="btn btn-secondary btn-sm sample-btn"
+                  data-sample="assets/images/samples/sample_2_contamination.png">Contamination</button>
+                <button type="button" class="btn btn-secondary btn-sm sample-btn"
+                  data-sample="assets/images/samples/sample_3_lack_of_fusion.png">Lack of Fusion</button>
+                <button type="button" class="btn btn-secondary btn-sm sample-btn"
+                  data-sample="assets/images/samples/sample_4_misalignment.png">Misalignment</button>
+                <button type="button" class="btn btn-secondary btn-sm sample-btn"
+                  data-sample="assets/images/samples/sample_5_lack_of_penetration.png">Lack of Penetration</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- BAGIAN KANAN -->
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Hasil Klasifikasi</h2>
+              </div>
+            </div>
+
+            <div class="card-muted" id="resultsEmptyState" style="text-align: center; padding: 48px 20px;">
+              <p style="font-weight: 700; margin-bottom: 6px;">Belum Ada Hasil Analisis</p>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">
+                Unggah gambar pengelasan di sebelah kiri lalu klik <strong>Analyze Image</strong> untuk melihat hasil
+                klasifikasi dan Grad-CAM.
+              </p>
+            </div>
+
+            <div id="nonWeldingPanel" class="rejected-panel" style="display: none;">
+              <div
+                style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
+                <span class="pill pill-dark">NON-WELDING IMAGE</span>
+                <span style="font-size: 0.78rem; color: var(--text-muted);" id="validatorRejectScore">Skor validasi:
+                  -</span>
+              </div>
+              <h3 class="rejected-title">IMAGE NOT RECOGNIZED</h3>
+              <p class="rejected-message">
+                Gambar yang Anda unggah tidak dikenali sebagai gambar hasil pengelasan. Silakan unggah foto jalur atau
+                sambungan las untuk melakukan inspeksi.
+              </p>
+              <button type="button" class="btn btn-primary" id="uploadAnotherBtn">Upload Another Image</button>
+            </div>
+
+            <div id="weldBeadFailedPanel" class="rejected-panel" style="display: none;">
+              <div
+                style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
+                <span class="pill pill-dark">SEGMENTASI GAGAL</span>
+                <span style="font-size: 0.78rem; color: var(--text-muted);" id="weldBeadFailReason">Kualitas mask: -</span>
+              </div>
+              <h3 class="rejected-title">WELD BEAD REGION NOT DETECTED</h3>
+              <p class="rejected-message">
+                Jalur pengelasan belum dapat diidentifikasi dengan baik. Silakan unggah gambar yang memperlihatkan hasil
+                pengelasan secara lebih jelas.
+              </p>
+              <button type="button" class="btn btn-primary" id="uploadAnotherBeadBtn">Upload Another Image</button>
+            </div>
+
+            <div id="classificationPanel" style="display: none;">
+              <div class="result-summary-box">
+                <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+                  <span class="pill pill-dark" id="resultCategoryBadge">Kategori Prediksi Tertinggi</span>
+                  <span class="pill" id="validationStatusBadge">WELDING IMAGE</span>
+                </div>
+                <div class="result-class-name" id="resultPredictedClass">-</div>
+                <div class="result-confidence" id="resultConfidence">Confidence Score: -</div>
+                <p id="resultClassDescription"
+                  style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 8px;">-</p>
+              </div>
+
+              <h3 style="font-size: 0.92rem; font-weight: 700; margin-bottom: 12px;">Grafik Probabilitas Enam Kelas</h3>
+              <div class="prob-list" id="probabilityBarsContainer"></div>
+
+              <div class="detection-summary-box" id="detectionSummaryRight">
+                <strong>Ringkasan Deteksi:</strong>
+                <div id="detectionSummaryRightText" style="margin-top: 4px;">-</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- BAGIAN HASIL VISUAL: Urutan A. Original, B. Weld Bead Mask, C. AI Analysis Result, D. YOLO Detection Result -->
+        <section class="card section-spacer" id="bottomResultsSection" style="display: none;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Visualisasi Analisis Badan Jalur Las (Weld Bead)</h2>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+              <span class="pill" id="seamFocusBadge">Weld Bead Teridentifikasi</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="downloadDetectionBtn">Download Detection Result</button>
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            <div>
+              <div class="comparison-label-row">
+                <span>A. ORIGINAL IMAGE</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="zoomOriginalBtn">Perbesar</button>
+              </div>
+              <div class="simple-image-frame comparison-frame">
+                <canvas id="originalCanvas"></canvas>
+              </div>
+            </div>
+
+            <div>
+              <div class="comparison-label-row">
+                <span>B. WELD BEAD MASK</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="zoomMaskBtn">Perbesar</button>
+              </div>
+              <div class="simple-image-frame comparison-frame">
+                <canvas id="maskCanvas"></canvas>
+              </div>
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 8px;" id="maskCoverageNote">
+                Mask badan weld bead &amp; tepi sambungan (weld toe) berhasil dipisahkan dari permukaan material dasar.
+              </p>
+            </div>
+
+            <div>
+              <div class="comparison-label-row">
+                <span id="detectionPanelTitle">C. AI ANALYSIS RESULT</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="zoomDetectionBtn">Perbesar</button>
+              </div>
+              <div class="simple-image-frame comparison-frame">
+                <canvas id="gradcamCanvas"></canvas>
+              </div>
+              <div class="opacity-control-bar">
+                <label for="heatmapOpacitySlider">Opasitas:</label>
+                <input type="range" id="heatmapOpacitySlider" min="0" max="100" step="5" value="45" aria-label="Opasitas overlay heatmap" />
+                <span id="heatmapOpacityValue">45%</span>
+              </div>
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 8px;" id="detectionMethodNote">
+                Visualisasi warna menunjukkan area pada jalur las yang berkontribusi terhadap prediksi AI. Hasil ini merupakan indikasi analisis model dan bukan bukti pasti lokasi cacat.
+              </p>
+            </div>
+          </div>
+
+          <!-- D. YOLO DETECTION RESULT -->
+          <div class="section-spacer" id="yoloSection">
+            <div class="card-header" style="margin-bottom: 10px; padding-bottom: 8px;">
+              <div>
+                <h3 class="card-title" style="font-size: 1rem;">D. YOLO DETECTION RESULT (OBJECT DETECTION 3 KELAS)</h3>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                <span class="pill" id="odAvailabilityPill">YOLO ONNX: Memuat...</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="zoomYoloBtn" style="display: none;">Perbesar</button>
+              </div>
+            </div>
+            <div class="card-muted" id="yoloUnavailableBox" style="padding: 14px 16px; font-size: 0.86rem; color: var(--text-secondary);">
+              Memeriksa ketersediaan model YOLOv8n ONNX di browser...
+            </div>
+            <div id="yoloActivePanel" style="display: none;">
+              <div class="grid grid-2" style="align-items: start;">
+                <div>
+                  <div class="comparison-label-row">
+                    <span>ORIGINAL IMAGE</span>
+                  </div>
+                  <div class="simple-image-frame comparison-frame">
+                    <canvas id="yoloOrigCanvas"></canvas>
+                  </div>
+                </div>
+                <div>
+                  <div class="comparison-label-row">
+                    <span>YOLO BOUNDING BOX RESULT</span>
+                  </div>
+                  <div class="simple-image-frame comparison-frame">
+                    <canvas id="yoloCanvas"></canvas>
+                  </div>
+                </div>
+              </div>
+              <div class="grid grid-4" style="margin-top: 12px;" id="yoloCountGrid">
+                <div class="metric-card metric-card-total">
+                  <div class="metric-label">Total Deteksi</div>
+                  <div class="metric-value" id="yoloTotalCount">0</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-label" style="color: #198754; font-weight: 700;">Good Weld</div>
+                  <div class="metric-value" id="yoloGoodCount">0</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-label" style="color: #DC3545; font-weight: 700;">Bad Weld</div>
+                  <div class="metric-value" id="yoloBadCount">0</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-label" style="color: #FD7E14; font-weight: 700;">Defect</div>
+                  <div class="metric-value" id="yoloDefectCount">0</div>
+                </div>
+              </div>
+              <div class="color-legend" style="margin-top: 10px;" aria-label="Keterangan Warna Deteksi YOLO">
+                <strong style="margin-right: 4px;">Keterangan Warna Deteksi YOLO (3 Kelas):</strong>
+                <span class="legend-item"><span class="legend-swatch" style="background:#198754;"></span>Good Weld (Hijau)</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#DC3545;"></span>Bad Weld (Merah)</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#FD7E14;"></span>Defect (Oranye)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Keterangan Warna Klasifikasi MobileNetV2 (6 Kelas) -->
+          <div class="color-legend" aria-label="Keterangan Warna Klasifikasi MobileNetV2">
+            <strong style="margin-right: 4px;">Keterangan Warna Klasifikasi MobileNetV2 (6 Kelas):</strong>
+            <span class="legend-item"><span class="legend-swatch" style="background:#198754;"></span>Good Weld
+              (Hijau)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#DC3545;"></span>Burn Through
+              (Merah)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#FD7E14;"></span>Contamination
+              (Oranye)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#0D6EFD;"></span>Lack of Fusion
+              (Biru)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#6F42C1;"></span>Misalignment
+              (Ungu)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#FFC107;"></span>Lack of Penetration
+              (Kuning)</span>
+          </div>
+
+          <!-- E. DETECTION RESULTS (Ringkasan Kategori) -->
+          <div class="section-spacer">
+            <div class="card-header" style="margin-bottom: 12px; padding-bottom: 10px;">
+              <div>
+                <h3 class="card-title" style="font-size: 1rem;">DETECTION RESULTS</h3>
+                <p class="card-subtitle">Hasil klasifikasi badan jalur pengelasan &amp; status object detection</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 60px;">No.</th>
+                    <th>Defect Category</th>
+                    <th style="width: 170px;">Confidence Score</th>
+                    <th>Detection Status</th>
+                  </tr>
+                </thead>
+                <tbody id="detectionResultsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- F. INSPECTION SUMMARY -->
+          <div class="section-spacer">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 12px;">INSPECTION SUMMARY</h3>
+            <div class="table-responsive">
+              <table>
+                <tbody>
+                  <tr>
+                    <th style="width: 260px;">Status Identifikasi Jalur Las</th>
+                    <td id="sumValidation">-</td>
+                  </tr>
+                  <tr>
+                    <th>Kategori Prediksi CNN</th>
+                    <td id="sumCategory">-</td>
+                  </tr>
+                  <tr>
+                    <th>Confidence Score</th>
+                    <td id="sumConfidence">-</td>
+                  </tr>
+                  <tr>
+                    <th>Deteksi YOLO (Jumlah &amp; Jenis)</th>
+                    <td id="sumDetectionStatus">-</td>
+                  </tr>
+                  <tr>
+                    <th>Kesimpulan Analisis</th>
+                    <td id="sumCondition">-</td>
+                  </tr>
+                  <tr>
+                    <th>Rekomendasi Pemeriksaan</th>
+                    <td id="sumRecommendation">-</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Modal Perbesar Gambar Sederhana -->
+        <div class="zoom-modal" id="imageZoomModal" style="display: none;" role="dialog" aria-modal="true"
+          aria-labelledby="zoomModalTitle">
+          <div class="zoom-modal-backdrop" id="zoomModalBackdrop"></div>
+          <div class="zoom-modal-dialog">
+            <div class="zoom-modal-header">
+              <strong id="zoomModalTitle">Pratinjau Gambar</strong>
+              <button type="button" class="btn btn-secondary btn-sm" id="zoomModalClose">Tutup</button>
+            </div>
+            <div class="zoom-modal-body">
+              <img id="zoomModalImg" src="" alt="Perbesaran Gambar Inspeksi" />
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/predict.js"></script>
+</body>
+
+</html>

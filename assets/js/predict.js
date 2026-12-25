@@ -61,7 +61,7 @@ const FULL_HD_PATH = "model/gradcam_head_tfjs/model.json";
 const LABELS_PATH = "model/class_labels.json";
 
 // Model YOLOv8n 3 kelas (Bad Weld, Good Weld, Defect) via ONNX Runtime Web
-const YOLO_ONNX_PATH = "model/object_detection/yolo_3class.onnx";
+const YOLO_ONNX_PATH = "https://raw.githubusercontent.com/NAWACIME/welding-photo-inspection/main/model/object_detection/yolo_3class.onnx";
 const YOLO_INPUT_SIZE = 320;
 const YOLO_CLASSES = ["Bad Weld", "Good Weld", "Defect"];
 const YOLO_COLORS = {
